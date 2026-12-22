@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Universitas Maritim Samudra Khatulistiwa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6e00c7118ad3a153===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3B',
+        'secondary': '#13807A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F7F5',
+        'on-secondary-container': '#003734',
+        'accent': '#E0A526',
+        'on-accent': '#0B2545',
+        'accent-container': '#FFEED8',
+        'on-accent-container': '#422D00',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F8FB',
+        'surface-container': '#EFF0F9',
+        'surface-container-high': '#E6E9F2',
+        'on-surface': '#0B2545',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777F',
+        'outline-variant': '#E0E2EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface-container-low">
+
+    <!-- Sidebar -->
+    <aside class="w-64 shrink-0 bg-primary text-on-primary flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg flex items-center gap-gutter-md border-b border-primary-container/20">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-accent" aria-hidden="true">anchor</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">UMSK Admin</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Panel Terpadu</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi Admin" class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs">
+          <a href="#dashboard" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-pelatihan/AdminPelatihan.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sailing</span>
+            <span>Pelatihan Bahari</span>
+          </a>
+          <a href="../jadwal-kapal/JadwalKapal.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+            <span>Jadwal Kapal Latih</span>
+          </a>
+          <a href="../berita/Berita.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span>Berita Kampus</span>
+          </a>
+          <a href="../pengumuman/Pengumuman.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+          <a href="../program-studi/ProgramStudi.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="../fasilitas/Fasilitas.html" data-design-text-token="label-lg" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-primary-container/10 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-primary-container/20 flex flex-col gap-gutter-xs">
+        <a href="../beranda/Beranda.html" data-design-text-token="label-md" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-primary-container hover:text-on-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span>Lihat Portal Publik</span>
+        </a>
+        <a href="../admin-login/AdminLogin.html" data-design-text-token="label-md" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-accent hover:bg-primary-container/10 font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="dashboard" class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Admin Portal</span>
+          <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Dashboard Ringkasan</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex flex-col text-right">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Capt. Budi Santoso, M.Mar.</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Administrator Diklat</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-lg">
+            BS
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dashboard Ringkasan Modul</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Rekapitulasi jumlah data aktif pada seluruh modul portal Universitas Maritim Samudra Khatulistiwa.
+            </p>
+          </div>
+          <a href="../admin-pelatihan-tambah/AdminPelatihanTambah.html" data-component-id="btn-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Tambah Pelatihan</span>
+          </a>
+        </div>
+
+        <!-- Module Counts Grid -->
+        <section aria-label="Jumlah Data Tiap Modul" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+
+          <!-- Modul 1: Pelatihan Bahari -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pelatihan Bahari</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">9</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">sailing</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">312 peserta terdaftar</span>
+              <a href="../admin-pelatihan/AdminPelatihan.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Kelola →</a>
+            </div>
+          </div>
+
+          <!-- Modul 2: Jadwal Kapal Latih -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Jadwal Kapal Latih</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">8</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">directions_boat</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">2 kapal aktif berlayar</span>
+              <a href="../jadwal-kapal/JadwalKapal.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Jadwal →</a>
+            </div>
+          </div>
+
+          <!-- Modul 3: Berita Kampus -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Berita Kampus</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">9</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">newspaper</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">3 terbit bulan ini</span>
+              <a href="../berita/Berita.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Berita →</a>
+            </div>
+          </div>
+
+          <!-- Modul 4: Pengumuman -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Pengumuman Resmi</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">campaign</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">2 prioritas tinggi</span>
+              <a href="../pengumuman/Pengumuman.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Pengumuman →</a>
+            </div>
+          </div>
+
+          <!-- Modul 5: Program Studi -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Program Studi</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jenjang D3, D4 &amp; S1</span>
+              <a href="../program-studi/ProgramStudi.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Prodi →</a>
+            </div>
+          </div>
+
+          <!-- Modul 6: Fasilitas -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Fasilitas Kampus</span>
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</span>
+              </div>
+              <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">apartment</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Simulator, lab &amp; dermaga</span>
+              <a href="../fasilitas/Fasilitas.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Lihat Fasilitas →</a>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Recent Trainings & Quick Actions -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pelatihan Bahari Terdekat</h2>
+              <a href="../admin-pelatihan/AdminPelatihan.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:text-primary">Semua Pelatihan →</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th data-design-text-token="label-md" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Nama Pelatihan</th>
+                    <th data-design-text-token="label-md" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Kategori</th>
+                    <th data-design-text-token="label-md" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Kuota</th>
+                    <th data-design-text-token="label-md" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td data-design-text-token="title-md" class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface">Basic Safety Training (BST)</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Keselamatan</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">18 / 24</td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">Dibuka</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-design-text-token="title-md" class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface">Radar ARPA &amp; ECDIS</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Navigasi</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">12 / 16</td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">Dibuka</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-design-text-token="title-md" class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface">Advanced Fire Fighting (AFF)</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Keselamatan</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">20 / 20</td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded bg-accent-container text-on-accent-container font-label text-label-md">Penuh</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-design-text-token="title-md" class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface">Engine Room Resource Management</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Permesinan</td>
+                    <td data-design-text-token="body-md" class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">9 / 16</td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-md">Dibuka</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Aksi Cepat Admin</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="../admin-pelatihan-tambah/AdminPelatihanTambah.html" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant hover:border-secondary transition-colors">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">add_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tambah Pelatihan Bahari</span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="../admin-pelatihan/AdminPelatihan.html" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant hover:border-secondary transition-colors">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">table_rows</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kelola Tabel Pelatihan</span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="../jadwal-kapal/JadwalKapal.html" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant hover:border-secondary transition-colors">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_month</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cek Jadwal Kapal Latih</span>
+                </div>
+                <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
