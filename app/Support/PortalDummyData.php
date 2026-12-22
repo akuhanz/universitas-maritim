@@ -489,7 +489,7 @@ class PortalDummyData
                 'careers' => [
                     ['icon' => 'health_and_safety', 'title' => 'Marine HSE Officer', 'description' => 'Menyusun prosedur keselamatan kerja dan inspeksi risiko pada operasi kapal maupun pelabuhan.'],
                     ['icon' => 'eco', 'title' => 'Environmental Compliance Auditor', 'description' => 'Memantau kepatuhan pengolahan limbah kapal dan standar emisi sesuai regulasi internasional.'],
-                    ['icon' => 'local_fire_department', 'title' => 'Emergency Response Coordinator', 'description' => 'Memimpin latihan dan penanganan darurat kebakaran maupun evakuasi laut.',
+                    ['icon' => 'local_fire_department', 'title' => 'Emergency Response Coordinator', 'description' => 'Memimpin latihan dan penanganan darurat kebakaran maupun evakuasi laut.'],
                 ],
                 'curriculum' => [
                     ['term' => 'Semester 1–2', 'title' => 'Dasar Keselamatan Maritim, Kimia Bahaya & Regulasi IMO', 'credits' => '38 SKS'],
