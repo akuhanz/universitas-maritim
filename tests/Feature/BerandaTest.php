@@ -1,0 +1,42 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class BerandaTest extends TestCase
+{
+    public function test_beranda_menampilkan_seluruh_bagian_utama(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Mencetak Perwira', false);
+        $response->assertSee('Sambutan Rektor');
+        $response->assertSee('Visi &amp; Misi Institusi', false);
+        $response->assertSee('Program Studi Unggulan');
+        $response->assertSee('Pelatihan Bahari Terdekat');
+        $response->assertSee('Berita Terbaru');
+        $response->assertSee('Daftar Pengumuman');
+        $response->assertSee('Fasilitas Kampus Maritim');
+    }
+
+    public function test_kartu_pelatihan_menggunakan_label_lihat_detail(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Lihat Detail');
+        $response->assertDontSee('Daftar Pelatihan');
+    }
+
+    public function test_tidak_memakai_tailwind_cdn_dan_memakai_alpine_navbar(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertDontSee('cdn.tailwindcss.com');
+        $response->assertSee('x-data="{ open: false }"', false);
+        $response->assertSee('id="mobile-drawer"', false);
+    }
+}
