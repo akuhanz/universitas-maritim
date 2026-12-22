@@ -9,7 +9,7 @@
     @if ($article->image)
         <div class="aspect-video w-full overflow-hidden bg-surface-container">
             <img
-                src="{{ asset($article->image) }}"
+                src="{{ \App\Support\PortalMedia::url($article->image) }}"
                 alt="{{ $article->title }}"
                 class="w-full h-full object-cover"
                 loading="lazy"

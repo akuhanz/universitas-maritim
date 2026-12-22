@@ -62,6 +62,7 @@
             icon="newspaper"
             tone="accent"
             :footer-text="$summary['news_this_month'].' terbit bulan ini'"
+            :manage-url="route('admin.berita.index')"
         />
         <x-admin.count-card
             label="Pengumuman Resmi"
@@ -69,6 +70,7 @@
             icon="campaign"
             tone="accent"
             :footer-text="$summary['announcements_this_month'].' terbit bulan ini'"
+            :manage-url="route('admin.pengumuman.index')"
         />
         <x-admin.count-card
             label="Program Studi"
@@ -133,8 +135,23 @@
         </div>
 
         <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-title text-title-lg text-on-surface">Aksi Cepat Admin</h2>
+            <h2 class="font-title text-title-lg text-on-surface">Aksi Cepat</h2>
             <div class="flex flex-col gap-gutter-sm">
+                @foreach ([
+                    ['icon' => 'newspaper', 'label' => 'Tambah Berita Kampus', 'url' => route('admin.berita.create')],
+                    ['icon' => 'campaign', 'label' => 'Tambah Pengumuman Resmi', 'url' => route('admin.pengumuman.create')],
+                ] as $action)
+                    <a
+                        href="{{ $action['url'] }}"
+                        class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change"
+                    >
+                        <span class="flex items-center gap-gutter-sm">
+                            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">{{ $action['icon'] }}</span>
+                            <span class="font-label text-label-lg text-on-surface">{{ $action['label'] }}</span>
+                        </span>
+                        <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+                    </a>
+                @endforeach
                 @if (auth()->user()->isAdmin())
                     @foreach ([
                         ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari', 'url' => route('admin.pelatihan-bahari.create')],

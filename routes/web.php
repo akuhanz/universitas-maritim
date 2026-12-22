@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
@@ -39,6 +41,20 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/berita', [AdminNewsController::class, 'index'])->name('berita.index');
+    Route::get('/berita/tambah', [AdminNewsController::class, 'create'])->name('berita.create');
+    Route::post('/berita', [AdminNewsController::class, 'store'])->name('berita.store');
+    Route::get('/berita/{news}/ubah', [AdminNewsController::class, 'edit'])->name('berita.edit');
+    Route::put('/berita/{news}', [AdminNewsController::class, 'update'])->name('berita.update');
+    Route::delete('/berita/{news}', [AdminNewsController::class, 'destroy'])->name('berita.destroy');
+
+    Route::get('/pengumuman', [AdminAnnouncementController::class, 'index'])->name('pengumuman.index');
+    Route::get('/pengumuman/tambah', [AdminAnnouncementController::class, 'create'])->name('pengumuman.create');
+    Route::post('/pengumuman', [AdminAnnouncementController::class, 'store'])->name('pengumuman.store');
+    Route::get('/pengumuman/{announcement}/ubah', [AdminAnnouncementController::class, 'edit'])->name('pengumuman.edit');
+    Route::put('/pengumuman/{announcement}', [AdminAnnouncementController::class, 'update'])->name('pengumuman.update');
+    Route::delete('/pengumuman/{announcement}', [AdminAnnouncementController::class, 'destroy'])->name('pengumuman.destroy');
 
     Route::middleware('role:'.User::ROLE_ADMIN)->group(function () {
         Route::get('/pelatihan-bahari', [AdminMaritimeCourseController::class, 'index'])->name('pelatihan-bahari.index');

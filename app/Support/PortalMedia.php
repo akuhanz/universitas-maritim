@@ -11,6 +11,8 @@ class PortalMedia
 {
     private const UPLOAD_PREFIX = 'maritime-courses/';
 
+    public const NEWS_PREFIX = 'news/';
+
     private const LEGACY_PREFIX = 'images/';
 
     public static function disk(): string
@@ -37,9 +39,9 @@ class PortalMedia
         return Storage::disk(self::disk())->url($path);
     }
 
-    public static function storeImage(UploadedFile $file): string
+    public static function storeImage(UploadedFile $file, string $prefix = self::UPLOAD_PREFIX): string
     {
-        $path = $file->store(self::UPLOAD_PREFIX, self::disk());
+        $path = $file->store($prefix, self::disk());
 
         if ($path === false) {
             throw new RuntimeException('Gagal menyimpan gambar.');
@@ -50,7 +52,7 @@ class PortalMedia
 
     public static function delete(?string $path): void
     {
-        if ($path !== null && Str::startsWith($path, self::UPLOAD_PREFIX)) {
+        if ($path !== null && Str::startsWith($path, [self::UPLOAD_PREFIX, self::NEWS_PREFIX])) {
             Storage::disk(self::disk())->delete($path);
         }
     }

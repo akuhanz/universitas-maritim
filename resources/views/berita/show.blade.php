@@ -30,7 +30,7 @@
                         <figure class="flex flex-col gap-gutter-sm">
                             <div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
                                 <img
-                                    src="{{ asset($article->image) }}"
+                                    src="{{ \App\Support\PortalMedia::url($article->image) }}"
                                     alt="{{ $article->title }}"
                                     class="w-full h-full object-cover"
                                 >

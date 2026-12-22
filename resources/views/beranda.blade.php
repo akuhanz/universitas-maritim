@@ -189,7 +189,7 @@
                             @if ($featuredNews->image)
                                 <div class="aspect-video w-full overflow-hidden bg-surface-container">
                                     <img
-                                        src="{{ asset($featuredNews->image) }}"
+                                        src="{{ \App\Support\PortalMedia::url($featuredNews->image) }}"
                                         alt="{{ $featuredNews->title }}"
                                         class="w-full h-full object-cover"
                                     >
