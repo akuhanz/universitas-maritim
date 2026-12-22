@@ -26,7 +26,7 @@
 
                     <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs lg:pt-gutter-sm w-full sm:w-auto">
                         <a
-                            href="#pelatihan-bahari"
+                            href="{{ route('pelatihan-bahari.index') }}"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-default bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                         >
                             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sailing</span>
@@ -140,7 +140,7 @@
                     <span class="font-label text-label-lg text-secondary">Akademik &amp; Vokasi</span>
                     <h2 class="font-headline text-headline-sm sm:text-headline-lg text-on-surface">Program Studi Unggulan</h2>
                 </div>
-                <a href="#program-studi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <a href="{{ route('program-studi.index') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
                     <span>Lihat Semua Program</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -162,7 +162,7 @@
                     <span class="font-label text-label-lg text-on-secondary-container">Diklat &amp; Sertifikasi Kepelautan</span>
                     <h2 class="font-headline text-headline-sm sm:text-headline-lg text-on-surface">Pelatihan Bahari Terdekat</h2>
                 </div>
-                <a href="#jadwal-kapal" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-secondary-container hover:text-primary transition-colors duration-state-change">
+                <a href="{{ route('jadwal-kapal.index') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-secondary-container hover:text-primary transition-colors duration-state-change">
                     <span>Lihat Jadwal Lengkap</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -187,14 +187,14 @@
                             <span class="font-label text-label-lg text-secondary">Kabar Kampus</span>
                             <h2 class="font-headline text-headline-sm sm:text-headline-lg text-on-surface">Berita Terbaru</h2>
                         </div>
-                        <a href="#berita" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                        <a href="{{ route('berita.index') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
                             <span>Semua Berita</span>
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                         </a>
                     </div>
 
                     <a
-                        href="{{ $featuredNews['href'] }}"
+                        href="{{ route('berita.show', $featuredNews['slug']) }}"
                         class="group flex flex-col bg-surface border border-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-secondary"
                     >
                         <div class="aspect-video w-full overflow-hidden bg-surface-container">
@@ -221,7 +221,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
                         @foreach ($secondaryNews as $newsItem)
                             <a
-                                href="{{ $newsItem['href'] }}"
+                                href="{{ route('berita.show', $newsItem['slug']) }}"
                                 class="group h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface hover:bg-surface-container-low hover:border-secondary transition-colors duration-state-change"
                             >
                                 <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ $newsItem['published_at'] }}</span>
@@ -248,7 +248,7 @@
                     <ul class="flex flex-col divide-y divide-outline-variant">
                         @foreach ($announcements as $announcement)
                             <li class="py-gutter-md first:pt-0 last:pb-0">
-                                <a href="{{ $announcement['href'] }}" class="group flex flex-col gap-gutter-xs">
+                                <a href="{{ route('pengumuman.show', $announcement['slug']) }}" class="group flex flex-col gap-gutter-xs">
                                     <div class="flex items-center gap-gutter-sm">
                                         @if ($announcement['is_new'])
                                             <span class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
@@ -266,7 +266,7 @@
                     </ul>
 
                     <a
-                        href="#pengumuman"
+                        href="{{ route('pengumuman.index') }}"
                         class="inline-flex items-center justify-center w-full py-2.5 px-gutter-md rounded-default border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change"
                     >
                         Arsip Pengumuman
@@ -284,7 +284,7 @@
                     <span class="font-label text-label-lg text-on-secondary-container">Sarana Praktik &amp; Riset</span>
                     <h2 class="font-headline text-headline-sm sm:text-headline-lg text-on-surface">Fasilitas Kampus Maritim</h2>
                 </div>
-                <a href="#fasilitas" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-secondary-container hover:text-primary transition-colors duration-state-change">
+                <a href="{{ route('fasilitas.index') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-secondary-container hover:text-primary transition-colors duration-state-change">
                     <span>Jelajahi Semua Fasilitas</span>
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                 </a>

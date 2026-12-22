@@ -1,8 +1,8 @@
-<footer id="jadwal-kapal" class="bg-primary text-on-primary">
+<footer class="bg-primary text-on-primary">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl py-12 lg:py-section">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
             <div class="sm:col-span-2 lg:col-span-4 flex flex-col gap-gutter-md">
-                <div class="flex items-center gap-gutter-md">
+                <a href="{{ route('beranda') }}" class="flex items-center gap-gutter-md w-fit">
                     <div class="w-10 h-10 rounded-default bg-secondary text-on-secondary flex items-center justify-center shrink-0">
                         <span class="material-symbols-outlined text-headline-sm text-accent" aria-hidden="true">anchor</span>
                     </div>
@@ -10,7 +10,7 @@
                         <span class="font-title text-title-md text-on-primary">Universitas Maritim</span>
                         <span class="font-label text-label-md text-accent">Samudra Khatulistiwa</span>
                     </div>
-                </div>
+                </a>
                 <p class="font-body text-body-md text-primary-container text-pretty">
                     Jl. Pelabuhan Nusantara No. 88, Kawasan Pendidikan Maritim, Pontianak 78117, Kalimantan Barat.
                 </p>
@@ -19,20 +19,20 @@
             <div class="lg:col-span-2 flex flex-col gap-gutter-md">
                 <h3 class="font-title text-title-md text-accent">Akademik</h3>
                 <ul class="flex flex-col gap-gutter-sm">
-                    <li><a href="{{ url('/#beranda') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Beranda</a></li>
-                    <li><a href="{{ url('/#program-studi') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Program Studi</a></li>
-                    <li><a href="{{ url('/#fasilitas') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Fasilitas Kampus</a></li>
-                    <li><a href="{{ url('/#berita') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Berita Kampus</a></li>
+                    <li><a href="{{ route('beranda') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Beranda</a></li>
+                    <li><a href="{{ route('program-studi.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Program Studi</a></li>
+                    <li><a href="{{ route('fasilitas.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Fasilitas Kampus</a></li>
+                    <li><a href="{{ route('berita.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Berita Kampus</a></li>
                 </ul>
             </div>
 
             <div class="lg:col-span-3 flex flex-col gap-gutter-md">
                 <h3 class="font-title text-title-md text-accent">Diklat &amp; Armada</h3>
                 <ul class="flex flex-col gap-gutter-sm">
-                    <li><a href="{{ url('/#pelatihan-bahari') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Pelatihan Bahari</a></li>
-                    <li><a href="{{ url('/#jadwal-kapal') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Jadwal Kapal Latih</a></li>
-                    <li><a href="{{ url('/#pengumuman') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Pengumuman Resmi</a></li>
-                    <li><a href="{{ url('/#pelatihan-bahari') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Sertifikasi STCW</a></li>
+                    <li><a href="{{ route('pelatihan-bahari.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Pelatihan Bahari</a></li>
+                    <li><a href="{{ route('jadwal-kapal.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Jadwal Kapal Latih</a></li>
+                    <li><a href="{{ route('pengumuman.index') }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Pengumuman Resmi</a></li>
+                    <li><a href="{{ route('pelatihan-bahari.index', ['kategori' => 'Keselamatan Laut']) }}" class="font-body text-body-md text-primary-container hover:text-on-primary transition-colors">Sertifikasi STCW</a></li>
                 </ul>
             </div>
 

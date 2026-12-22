@@ -4,13 +4,13 @@
 
 @php
     $navItems = [
-        ['key' => 'beranda', 'label' => 'Beranda', 'href' => url('/#beranda')],
-        ['key' => 'berita', 'label' => 'Berita', 'href' => url('/#berita')],
-        ['key' => 'pengumuman', 'label' => 'Pengumuman', 'href' => url('/#pengumuman')],
-        ['key' => 'program-studi', 'label' => 'Program Studi', 'href' => url('/#program-studi')],
-        ['key' => 'fasilitas', 'label' => 'Fasilitas', 'href' => url('/#fasilitas')],
-        ['key' => 'pelatihan-bahari', 'label' => 'Pelatihan Bahari', 'href' => url('/#pelatihan-bahari')],
-        ['key' => 'jadwal-kapal', 'label' => 'Jadwal Kapal', 'href' => url('/#jadwal-kapal')],
+        ['key' => 'beranda', 'label' => 'Beranda', 'href' => route('beranda')],
+        ['key' => 'berita', 'label' => 'Berita', 'href' => route('berita.index')],
+        ['key' => 'pengumuman', 'label' => 'Pengumuman', 'href' => route('pengumuman.index')],
+        ['key' => 'program-studi', 'label' => 'Program Studi', 'href' => route('program-studi.index')],
+        ['key' => 'fasilitas', 'label' => 'Fasilitas', 'href' => route('fasilitas.index')],
+        ['key' => 'pelatihan-bahari', 'label' => 'Pelatihan Bahari', 'href' => route('pelatihan-bahari.index')],
+        ['key' => 'jadwal-kapal', 'label' => 'Jadwal Kapal', 'href' => route('jadwal-kapal.index')],
     ];
 @endphp
 
@@ -21,7 +21,7 @@
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-gutter-xl h-16 lg:h-20 flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
         <a
-            href="{{ url('/#beranda') }}"
+            href="{{ route('beranda') }}"
             class="flex items-center gap-gutter-sm lg:gap-gutter-md min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-default"
         >
             <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-default bg-primary text-on-primary flex items-center justify-center shrink-0">
