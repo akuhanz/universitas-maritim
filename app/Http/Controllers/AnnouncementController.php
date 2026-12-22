@@ -2,25 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PortalDummyData;
+use App\Models\Announcement;
 use Illuminate\Contracts\View\View;
 
 class AnnouncementController extends Controller
 {
     public function index(): View
     {
-        $all = PortalDummyData::announcements();
-        $announcements = PortalDummyData::paginate($all, 6);
-        $totalActive = count($all);
+        $announcements = Announcement::orderByDesc('published_at')->orderByDesc('id')->paginate(6);
+        $totalActive = Announcement::count();
 
         return view('pengumuman.index', compact('announcements', 'totalActive'));
     }
 
     public function show(string $slug): View
     {
-        $announcement = PortalDummyData::findBySlug(PortalDummyData::announcements(), $slug);
-
-        abort_if($announcement === null, 404);
+        $announcement = Announcement::where('slug', $slug)->firstOrFail();
 
         return view('pengumuman.show', compact('announcement'));
     }

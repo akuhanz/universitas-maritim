@@ -44,14 +44,16 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
                 <div class="lg:col-span-4">
                     <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
-                        <img
-                            src="{{ asset($rector['image']) }}"
-                            alt="Potret {{ $rector['name'] }}, {{ $rector['role'] }}"
-                            class="w-full aspect-[3/4] object-cover object-top"
-                        >
+                        @if ($rectorPhoto)
+                            <img
+                                src="{{ asset($rectorPhoto) }}"
+                                alt="Potret {{ $rectorName }}"
+                                class="w-full aspect-[3/4] object-cover object-top"
+                            >
+                        @endif
                         <div class="p-gutter-md bg-primary text-on-primary">
-                            <p class="font-title text-title-md text-on-primary">{{ $rector['name'] }}</p>
-                            <p class="font-label text-label-md text-accent">{{ $rector['role'] }}</p>
+                            <p class="font-title text-title-md text-on-primary">{{ $rectorName }}</p>
+                            <p class="font-label text-label-md text-accent">Rektor Universitas Maritim Samudra Khatulistiwa</p>
                         </div>
                     </div>
                 </div>
@@ -60,24 +62,15 @@
                     <div class="flex flex-col gap-gutter-sm">
                         <span class="font-label text-label-lg text-secondary">Sambutan Rektor</span>
                         <h2 class="font-headline text-headline-sm sm:text-headline-lg text-on-surface text-balance">
-                            {{ $rector['headline'] }}
+                            {{ $sambutan[0] ?? 'Sambutan Rektor' }}
                         </h2>
                     </div>
 
                     <div class="flex flex-col gap-gutter-md max-w-prose">
-                        @foreach ($rector['paragraphs'] as $paragraph)
+                        @foreach (array_slice($sambutan, 1) as $paragraph)
                             <p class="font-body text-body-md sm:text-body-lg text-on-surface-variant text-pretty">
                                 {{ $paragraph }}
                             </p>
-                        @endforeach
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md sm:gap-gutter-lg pt-gutter-md border-t border-outline-variant">
-                        @foreach ($rector['stats'] as $stat)
-                            <div class="flex sm:flex-col items-center sm:items-start justify-between gap-gutter-xs">
-                                <span class="font-headline text-title-lg sm:text-headline-md {{ $stat['color'] }} tabular-nums sm:order-1 order-2 shrink-0">{{ $stat['value'] }}</span>
-                                <span class="font-body text-body-md text-on-surface-variant sm:order-2 order-1">{{ $stat['label'] }}</span>
-                            </div>
                         @endforeach
                     </div>
                 </div>
@@ -117,13 +110,8 @@
                     <ul class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg">
                         @foreach ($missions as $mission)
                             <li class="flex items-start gap-gutter-sm lg:gap-gutter-md">
-                                <div class="w-9 h-9 rounded-default bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $mission['icon'] }}</span>
-                                </div>
-                                <div class="flex flex-col gap-gutter-xs min-w-0">
-                                    <h4 class="font-title text-title-md text-on-surface">{{ $mission['title'] }}</h4>
-                                    <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $mission['description'] }}</p>
-                                </div>
+                                <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                                <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $mission }}</p>
                             </li>
                         @endforeach
                     </ul>
@@ -193,40 +181,43 @@
                         </a>
                     </div>
 
-                    <a
-                        href="{{ route('berita.show', $featuredNews['slug']) }}"
-                        class="group flex flex-col bg-surface border border-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-secondary"
-                    >
-                        <div class="aspect-video w-full overflow-hidden bg-surface-container">
-                            <img
-                                src="{{ asset($featuredNews['image']) }}"
-                                alt="{{ $featuredNews['image_alt'] }}"
-                                class="w-full h-full object-cover"
-                            >
-                        </div>
-                        <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
-                            <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1">
-                                <span class="font-label text-label-md text-secondary">{{ $featuredNews['category'] }}</span>
-                                <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ $featuredNews['published_at'] }}</span>
+                    @if ($featuredNews)
+                        <a
+                            href="{{ route('berita.show', $featuredNews->slug) }}"
+                            class="group flex flex-col bg-surface border border-outline-variant rounded-md overflow-hidden transition-colors duration-state-change hover:border-secondary"
+                        >
+                            @if ($featuredNews->image)
+                                <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                                    <img
+                                        src="{{ asset($featuredNews->image) }}"
+                                        alt="{{ $featuredNews->title }}"
+                                        class="w-full h-full object-cover"
+                                    >
+                                </div>
+                            @endif
+                            <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+                                <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1">
+                                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ \App\Support\PortalFormat::tanggal($featuredNews->published_at) }}</span>
+                                </div>
+                                <h3 class="font-headline text-title-lg sm:text-headline-sm text-on-surface group-hover:text-secondary transition-colors duration-state-change text-balance">
+                                    {{ $featuredNews->title }}
+                                </h3>
+                                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                                    {{ \Illuminate\Support\Str::limit($featuredNews->content, 180) }}
+                                </p>
                             </div>
-                            <h3 class="font-headline text-title-lg sm:text-headline-sm text-on-surface group-hover:text-secondary transition-colors duration-state-change text-balance">
-                                {{ $featuredNews['title'] }}
-                            </h3>
-                            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-                                {{ $featuredNews['excerpt'] }}
-                            </p>
-                        </div>
-                    </a>
+                        </a>
+                    @endif
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
                         @foreach ($secondaryNews as $newsItem)
                             <a
-                                href="{{ route('berita.show', $newsItem['slug']) }}"
+                                href="{{ route('berita.show', $newsItem->slug) }}"
                                 class="group h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md border border-outline-variant bg-surface hover:bg-surface-container-low hover:border-secondary transition-colors duration-state-change"
                             >
-                                <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ $newsItem['published_at'] }}</span>
+                                <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ \App\Support\PortalFormat::tanggal($newsItem->published_at) }}</span>
                                 <h4 class="font-title text-title-md text-on-surface group-hover:text-secondary transition-colors duration-state-change text-pretty">
-                                    {{ $newsItem['title'] }}
+                                    {{ $newsItem->title }}
                                 </h4>
                             </a>
                         @endforeach
@@ -248,17 +239,10 @@
                     <ul class="flex flex-col divide-y divide-outline-variant">
                         @foreach ($announcements as $announcement)
                             <li class="py-gutter-md first:pt-0 last:pb-0">
-                                <a href="{{ route('pengumuman.show', $announcement['slug']) }}" class="group flex flex-col gap-gutter-xs">
-                                    <div class="flex items-center gap-gutter-sm">
-                                        @if ($announcement['is_new'])
-                                            <span class="inline-block w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
-                                            <span class="font-label text-label-md text-on-secondary-container tabular-nums">{{ $announcement['published_at'] }}</span>
-                                        @else
-                                            <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ $announcement['published_at'] }}</span>
-                                        @endif
-                                    </div>
+                                <a href="{{ route('pengumuman.show', $announcement->slug) }}" class="group flex flex-col gap-gutter-xs">
+                                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">{{ \App\Support\PortalFormat::tanggal($announcement->published_at) }}</span>
                                     <h3 class="font-title text-title-md text-on-surface group-hover:text-secondary transition-colors duration-state-change text-pretty">
-                                        {{ $announcement['title'] }}
+                                        {{ $announcement->title }}
                                     </h3>
                                 </a>
                             </li>

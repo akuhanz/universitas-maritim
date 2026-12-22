@@ -16,7 +16,6 @@ class Announcement extends Model
         'title',
         'slug',
         'content',
-        'image',
         'published_at',
     ];
 

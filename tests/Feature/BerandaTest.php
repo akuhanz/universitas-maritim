@@ -2,10 +2,23 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Database\Seeders\PortalContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class BerandaTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        User::factory()->create(['role' => 'editor']);
+        $this->seed(PortalContentSeeder::class);
+    }
+
     public function test_beranda_menampilkan_seluruh_bagian_utama(): void
     {
         $response = $this->get('/');

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PortalDummyData;
+use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -10,40 +10,35 @@ class StudyProgramController extends Controller
 {
     public function index(Request $request): View
     {
-        $all = PortalDummyData::studyPrograms();
-        $activeDegree = $request->query('jenjang', '');
-        $allowedDegrees = ['D4', 'S1', 'D3'];
-
-        if (! in_array($activeDegree, $allowedDegrees, true)) {
-            $activeDegree = '';
-        }
-
-        $programs = $activeDegree === ''
-            ? $all
-            : array_values(array_filter($all, fn (array $item) => $item['degree'] === $activeDegree));
-
-        $degrees = [
-            '' => 'Semua Jenjang',
+        $activeDegree = (string) $request->query('jenjang', '');
+        $labels = [
             'D4' => 'Sarjana Terapan (D4)',
             'S1' => 'Sarjana (S1)',
             'D3' => 'Diploma III (D3)',
         ];
+        $degrees = ['' => 'Semua Jenjang'] + StudyProgram::query()
+            ->distinct()
+            ->orderBy('degree')
+            ->pluck('degree')
+            ->mapWithKeys(fn (string $degree): array => [$degree => $labels[$degree] ?? $degree])
+            ->all();
+
+        if (! array_key_exists($activeDegree, $degrees)) {
+            $activeDegree = '';
+        }
+
+        $programs = StudyProgram::query()
+            ->when($activeDegree !== '', fn ($query) => $query->where('degree', $activeDegree))
+            ->orderBy('id')
+            ->get();
 
         return view('program-studi.index', compact('programs', 'degrees', 'activeDegree'));
     }
 
     public function show(string $slug): View
     {
-        $program = PortalDummyData::findBySlug(PortalDummyData::studyPrograms(), $slug);
+        $program = StudyProgram::where('slug', $slug)->firstOrFail();
 
-        abort_if($program === null, 404);
-
-        $allFacilities = PortalDummyData::facilities();
-        $relatedFacilities = array_values(array_filter(
-            $allFacilities,
-            fn (array $facility) => in_array($facility['slug'], $program['facility_slugs'] ?? [], true)
-        ));
-
-        return view('program-studi.show', compact('program', 'relatedFacilities'));
+        return view('program-studi.show', compact('program'));
     }
 }

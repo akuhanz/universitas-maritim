@@ -64,7 +64,7 @@
                 </div>
 
                 <p class="font-label text-label-md text-on-surface-variant tabular-nums shrink-0">
-                    Menampilkan {{ count($schedules) }} jadwal kapal
+                    Menampilkan {{ $schedules->count() }} jadwal kapal
                 </p>
             </form>
 
@@ -86,23 +86,23 @@
                                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                                     <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">
                                         <div class="flex items-center gap-gutter-sm">
-                                            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">{{ $schedule['ship_icon'] }}</span>
-                                            <span>{{ $schedule['ship_name'] }}</span>
+                                            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">directions_boat</span>
+                                            <span>{{ $schedule->ship_name }}</span>
                                         </div>
                                     </td>
                                     <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
                                         <a
-                                            href="{{ route('pelatihan-bahari.show', $schedule['maritime_course_slug']) }}"
+                                            href="{{ route('pelatihan-bahari.show', $schedule->maritimeCourse->slug) }}"
                                             class="hover:text-secondary transition-colors duration-state-change"
                                         >
-                                            {{ $schedule['maritime_course_title'] }}
+                                            {{ $schedule->maritimeCourse->title }}
                                         </a>
                                     </td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">{{ $schedule['departure_port'] }}</td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ $schedule['start_label'] }}</td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ $schedule['end_label'] }}</td>
+                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">{{ $schedule->departure_port }}</td>
+                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->start_date) }}</td>
+                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->end_date) }}</td>
                                     <td class="px-gutter-lg py-gutter-md">
-                                        <x-status-badge :status="$schedule['status']" />
+                                        <x-status-badge :status="$schedule->status" />
                                     </td>
                                 </tr>
                             @empty
