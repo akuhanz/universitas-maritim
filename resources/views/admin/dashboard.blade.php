@@ -54,6 +54,7 @@
             icon="directions_boat"
             tone="primary"
             :footer-text="$summary['ongoing_schedules'].' sedang berlangsung'"
+            :manage-url="auth()->user()->isAdmin() ? route('admin.jadwal-kapal.index') : null"
         />
         <x-admin.count-card
             label="Berita Kampus"
@@ -138,6 +139,7 @@
                     @foreach ([
                         ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari', 'url' => route('admin.pelatihan-bahari.create')],
                         ['icon' => 'table_rows', 'label' => 'Kelola Tabel Pelatihan', 'url' => route('admin.pelatihan-bahari.index')],
+                        ['icon' => 'calendar_month', 'label' => 'Cek Jadwal Kapal Latih', 'url' => route('admin.jadwal-kapal.index')],
                     ] as $action)
                         <a
                             href="{{ $action['url'] }}"
@@ -151,17 +153,6 @@
                         </a>
                     @endforeach
                 @endif
-                <span
-                    aria-disabled="true"
-                    title="Segera hadir"
-                    class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant opacity-70 cursor-not-allowed"
-                >
-                    <span class="flex items-center gap-gutter-sm">
-                        <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">calendar_month</span>
-                        <span class="font-label text-label-lg text-on-surface">Cek Jadwal Kapal Latih</span>
-                    </span>
-                    <span class="font-label text-label-sm text-on-surface-variant">Segera</span>
-                </span>
             </div>
         </div>
     </section>

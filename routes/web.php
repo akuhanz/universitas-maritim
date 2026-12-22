@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
+use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
@@ -46,6 +47,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/pelatihan-bahari/{maritime_course}/ubah', [AdminMaritimeCourseController::class, 'edit'])->name('pelatihan-bahari.edit');
         Route::put('/pelatihan-bahari/{maritime_course}', [AdminMaritimeCourseController::class, 'update'])->name('pelatihan-bahari.update');
         Route::delete('/pelatihan-bahari/{maritime_course}', [AdminMaritimeCourseController::class, 'destroy'])->name('pelatihan-bahari.destroy');
+
+        Route::get('/jadwal-kapal-latih', [AdminShipScheduleController::class, 'index'])->name('jadwal-kapal.index');
+        Route::get('/jadwal-kapal-latih/tambah', [AdminShipScheduleController::class, 'create'])->name('jadwal-kapal.create');
+        Route::post('/jadwal-kapal-latih', [AdminShipScheduleController::class, 'store'])->name('jadwal-kapal.store');
+        Route::get('/jadwal-kapal-latih/{ship_schedule}/ubah', [AdminShipScheduleController::class, 'edit'])->name('jadwal-kapal.edit');
+        Route::put('/jadwal-kapal-latih/{ship_schedule}', [AdminShipScheduleController::class, 'update'])->name('jadwal-kapal.update');
+        Route::delete('/jadwal-kapal-latih/{ship_schedule}', [AdminShipScheduleController::class, 'destroy'])->name('jadwal-kapal.destroy');
 
         Route::get('/pengguna', fn () => view('admin.placeholder', [
             'title' => 'Manajemen Pengguna',
