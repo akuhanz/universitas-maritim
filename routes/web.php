@@ -1,12 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaritimeCourseController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ShipScheduleController;
 use App\Http\Controllers\StudyProgramController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('beranda');
@@ -27,3 +30,18 @@ Route::get('/pelatihan-bahari', [MaritimeCourseController::class, 'index'])->nam
 Route::get('/pelatihan-bahari/{slug}', [MaritimeCourseController::class, 'show'])->name('pelatihan-bahari.show');
 
 Route::get('/jadwal-kapal-latih', [ShipScheduleController::class, 'index'])->name('jadwal-kapal.index');
+
+Route::get('/login', [LoginController::class, 'create'])->middleware('guest')->name('login');
+Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login')->name('login.store');
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware('role:'.User::ROLE_ADMIN)->group(function () {
+        Route::get('/pengguna', fn () => view('admin.placeholder', [
+            'title' => 'Manajemen Pengguna',
+            'description' => 'Pengelolaan akun administrator dan editor akan tersedia pada tahap CRUD.',
+        ]))->name('users.index');
+    });
+});

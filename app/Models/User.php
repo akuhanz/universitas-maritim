@@ -18,6 +18,9 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_EDITOR = 'editor';
+
     public function news(): HasMany
     {
         return $this->hasMany(News::class);
@@ -30,12 +33,12 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN;
     }
 
     public function isEditor(): bool
     {
-        return $this->role === 'editor';
+        return $this->role === self::ROLE_EDITOR;
     }
 
     /**
