@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
@@ -39,6 +40,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::middleware('role:'.User::ROLE_ADMIN)->group(function () {
+        Route::get('/pelatihan-bahari', [AdminMaritimeCourseController::class, 'index'])->name('pelatihan-bahari.index');
+        Route::get('/pelatihan-bahari/tambah', [AdminMaritimeCourseController::class, 'create'])->name('pelatihan-bahari.create');
+        Route::post('/pelatihan-bahari', [AdminMaritimeCourseController::class, 'store'])->name('pelatihan-bahari.store');
+        Route::get('/pelatihan-bahari/{maritime_course}/ubah', [AdminMaritimeCourseController::class, 'edit'])->name('pelatihan-bahari.edit');
+        Route::put('/pelatihan-bahari/{maritime_course}', [AdminMaritimeCourseController::class, 'update'])->name('pelatihan-bahari.update');
+        Route::delete('/pelatihan-bahari/{maritime_course}', [AdminMaritimeCourseController::class, 'destroy'])->name('pelatihan-bahari.destroy');
+
         Route::get('/pengguna', fn () => view('admin.placeholder', [
             'title' => 'Manajemen Pengguna',
             'description' => 'Pengelolaan akun administrator dan editor akan tersedia pada tahap CRUD.',

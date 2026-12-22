@@ -20,7 +20,7 @@
                     @if ($course->image)
                         <div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
                             <img
-                                src="{{ asset($course->image) }}"
+                                src="{{ \App\Support\PortalMedia::url($course->image) }}"
                                 alt="{{ $course->title }}"
                                 class="w-full h-full object-cover"
                             >

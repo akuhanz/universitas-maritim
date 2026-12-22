@@ -6,14 +6,24 @@
                 Rekapitulasi jumlah data aktif pada seluruh modul portal Universitas Maritim Samudra Khatulistiwa.
             </p>
         </div>
-        <span
-            aria-disabled="true"
-            title="CRUD akan tersedia pada tahap berikutnya"
-            class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary/70 text-on-primary font-label text-label-lg opacity-70 cursor-not-allowed"
-        >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
-            <span>Tambah Pelatihan</span>
-        </span>
+        @if (auth()->user()->isAdmin())
+            <a
+                href="{{ route('admin.pelatihan-bahari.create') }}"
+                class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors duration-state-change"
+            >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Tambah Pelatihan</span>
+            </a>
+        @else
+            <span
+                aria-disabled="true"
+                title="Khusus administrator"
+                class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary/70 text-on-primary font-label text-label-lg opacity-70 cursor-not-allowed"
+            >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Tambah Pelatihan</span>
+            </span>
+        @endif
     </div>
 
     @if (auth()->user()->isAdmin())
@@ -36,7 +46,7 @@
             icon="sailing"
             tone="secondary"
             :footer-text="$summary['published_courses'].' dipublikasikan'"
-
+            :manage-url="auth()->user()->isAdmin() ? route('admin.pelatihan-bahari.index') : null"
         />
         <x-admin.count-card
             label="Jadwal Kapal Latih"
@@ -79,7 +89,11 @@
         <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md overflow-hidden">
             <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
                 <h2 class="font-title text-title-lg text-on-surface">Pelatihan Bahari Terdekat</h2>
-                <span aria-disabled="true" title="Segera hadir" class="font-label text-label-md text-secondary/60 cursor-not-allowed">Semua Pelatihan →</span>
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('admin.pelatihan-bahari.index') }}" class="font-label text-label-md text-secondary hover:text-primary hover:underline">Semua Pelatihan →</a>
+                @else
+                    <span aria-disabled="true" title="Segera hadir" class="font-label text-label-md text-secondary/60 cursor-not-allowed">Semua Pelatihan →</span>
+                @endif
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[560px]">
@@ -120,23 +134,34 @@
         <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <h2 class="font-title text-title-lg text-on-surface">Aksi Cepat Admin</h2>
             <div class="flex flex-col gap-gutter-sm">
-                @foreach ([
-                    ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari'],
-                    ['icon' => 'table_rows', 'label' => 'Kelola Tabel Pelatihan'],
-                    ['icon' => 'calendar_month', 'label' => 'Cek Jadwal Kapal Latih'],
-                ] as $action)
-                    <span
-                        aria-disabled="true"
-                        title="Segera hadir"
-                        class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant opacity-70 cursor-not-allowed"
-                    >
-                        <span class="flex items-center gap-gutter-sm">
-                            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">{{ $action['icon'] }}</span>
-                            <span class="font-label text-label-lg text-on-surface">{{ $action['label'] }}</span>
-                        </span>
-                        <span class="font-label text-label-sm text-on-surface-variant">Segera</span>
+                @if (auth()->user()->isAdmin())
+                    @foreach ([
+                        ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari', 'url' => route('admin.pelatihan-bahari.create')],
+                        ['icon' => 'table_rows', 'label' => 'Kelola Tabel Pelatihan', 'url' => route('admin.pelatihan-bahari.index')],
+                    ] as $action)
+                        <a
+                            href="{{ $action['url'] }}"
+                            class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change"
+                        >
+                            <span class="flex items-center gap-gutter-sm">
+                                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">{{ $action['icon'] }}</span>
+                                <span class="font-label text-label-lg text-on-surface">{{ $action['label'] }}</span>
+                            </span>
+                            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+                        </a>
+                    @endforeach
+                @endif
+                <span
+                    aria-disabled="true"
+                    title="Segera hadir"
+                    class="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant opacity-70 cursor-not-allowed"
+                >
+                    <span class="flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">calendar_month</span>
+                        <span class="font-label text-label-lg text-on-surface">Cek Jadwal Kapal Latih</span>
                     </span>
-                @endforeach
+                    <span class="font-label text-label-sm text-on-surface-variant">Segera</span>
+                </span>
             </div>
         </div>
     </section>

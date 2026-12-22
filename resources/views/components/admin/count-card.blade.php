@@ -4,6 +4,7 @@
     'icon',
     'tone' => 'primary',
     'footerText' => '',
+    'manageUrl' => null,
 ])
 
 @php
@@ -26,6 +27,10 @@
     </div>
     <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
         <span class="font-body text-body-md text-on-surface-variant tabular-nums">{{ $footerText }}</span>
-        <span aria-disabled="true" title="Segera hadir" class="font-label text-label-md text-secondary/60 cursor-not-allowed">Kelola →</span>
+        @if ($manageUrl)
+            <a href="{{ $manageUrl }}" class="font-label text-label-md text-secondary hover:text-primary hover:underline">Kelola →</a>
+        @else
+            <span aria-disabled="true" title="Segera hadir" class="font-label text-label-md text-secondary/60 cursor-not-allowed">Kelola →</span>
+        @endif
     </div>
 </div>

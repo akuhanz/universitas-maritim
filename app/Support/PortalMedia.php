@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RuntimeException;
+
+class PortalMedia
+{
+    private const UPLOAD_PREFIX = 'maritime-courses/';
+
+    private const LEGACY_PREFIX = 'images/';
+
+    public static function disk(): string
+    {
+        $default = (string) config('filesystems.default');
+
+        return $default === 'local' ? 'public' : $default;
+    }
+
+    public static function url(?string $path): ?string
+    {
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://', '/'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, self::LEGACY_PREFIX)) {
+            return asset($path);
+        }
+
+        return Storage::disk(self::disk())->url($path);
+    }
+
+    public static function storeImage(UploadedFile $file): string
+    {
+        $path = $file->store(self::UPLOAD_PREFIX, self::disk());
+
+        if ($path === false) {
+            throw new RuntimeException('Gagal menyimpan gambar.');
+        }
+
+        return $path;
+    }
+
+    public static function delete(?string $path): void
+    {
+        if ($path !== null && Str::startsWith($path, self::UPLOAD_PREFIX)) {
+            Storage::disk(self::disk())->delete($path);
+        }
+    }
+}

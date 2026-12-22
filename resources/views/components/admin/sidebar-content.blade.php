@@ -6,7 +6,7 @@
     $user = auth()->user();
     $items = [
         ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'dashboard', 'route' => route('admin.dashboard'), 'adminOnly' => false, 'available' => true],
-        ['key' => 'pelatihan', 'label' => 'Pelatihan Bahari', 'icon' => 'sailing', 'route' => null, 'adminOnly' => true, 'available' => false],
+        ['key' => 'pelatihan', 'label' => 'Pelatihan Bahari', 'icon' => 'sailing', 'route' => route('admin.pelatihan-bahari.index'), 'adminOnly' => true, 'available' => true],
         ['key' => 'jadwal', 'label' => 'Jadwal Kapal Latih', 'icon' => 'directions_boat', 'route' => null, 'adminOnly' => true, 'available' => false],
         ['key' => 'berita', 'label' => 'Berita Kampus', 'icon' => 'newspaper', 'route' => null, 'adminOnly' => false, 'available' => false],
         ['key' => 'pengumuman', 'label' => 'Pengumuman', 'icon' => 'campaign', 'route' => null, 'adminOnly' => false, 'available' => false],
