@@ -22,7 +22,7 @@
                     @if ($facility->image)
                         <div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
                             <img
-                                src="{{ asset($facility->image) }}"
+                                src="{{ \App\Support\PortalMedia::url($facility->image) }}"
                                 alt="{{ $facility->name }}"
                                 class="w-full h-full object-cover"
                             >

@@ -13,6 +13,8 @@ class PortalMedia
 
     public const NEWS_PREFIX = 'news/';
 
+    public const FACILITY_PREFIX = 'facilities/';
+
     private const LEGACY_PREFIX = 'images/';
 
     public static function disk(): string
@@ -52,7 +54,7 @@ class PortalMedia
 
     public static function delete(?string $path): void
     {
-        if ($path !== null && Str::startsWith($path, [self::UPLOAD_PREFIX, self::NEWS_PREFIX])) {
+        if ($path !== null && Str::startsWith($path, [self::UPLOAD_PREFIX, self::NEWS_PREFIX, self::FACILITY_PREFIX])) {
             Storage::disk(self::disk())->delete($path);
         }
     }

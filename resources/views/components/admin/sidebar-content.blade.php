@@ -10,8 +10,8 @@
         ['key' => 'jadwal', 'label' => 'Jadwal Kapal Latih', 'icon' => 'directions_boat', 'route' => route('admin.jadwal-kapal.index'), 'adminOnly' => true, 'available' => true],
         ['key' => 'berita', 'label' => 'Berita Kampus', 'icon' => 'newspaper', 'route' => route('admin.berita.index'), 'adminOnly' => false, 'available' => true],
         ['key' => 'pengumuman', 'label' => 'Pengumuman', 'icon' => 'campaign', 'route' => route('admin.pengumuman.index'), 'adminOnly' => false, 'available' => true],
-        ['key' => 'program-studi', 'label' => 'Program Studi', 'icon' => 'school', 'route' => null, 'adminOnly' => true, 'available' => false],
-        ['key' => 'fasilitas', 'label' => 'Fasilitas', 'icon' => 'apartment', 'route' => null, 'adminOnly' => true, 'available' => false],
+        ['key' => 'program-studi', 'label' => 'Program Studi', 'icon' => 'school', 'route' => route('admin.program-studi.index'), 'adminOnly' => true, 'available' => true],
+        ['key' => 'fasilitas', 'label' => 'Fasilitas', 'icon' => 'apartment', 'route' => route('admin.fasilitas.index'), 'adminOnly' => true, 'available' => true],
         ['key' => 'pengguna', 'label' => 'Manajemen Pengguna', 'icon' => 'manage_accounts', 'route' => route('admin.users.index'), 'adminOnly' => true, 'available' => true],
     ];
 @endphp

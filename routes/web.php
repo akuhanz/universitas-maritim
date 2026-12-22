@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
@@ -70,6 +72,20 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/jadwal-kapal-latih/{ship_schedule}/ubah', [AdminShipScheduleController::class, 'edit'])->name('jadwal-kapal.edit');
         Route::put('/jadwal-kapal-latih/{ship_schedule}', [AdminShipScheduleController::class, 'update'])->name('jadwal-kapal.update');
         Route::delete('/jadwal-kapal-latih/{ship_schedule}', [AdminShipScheduleController::class, 'destroy'])->name('jadwal-kapal.destroy');
+
+        Route::get('/program-studi', [AdminStudyProgramController::class, 'index'])->name('program-studi.index');
+        Route::get('/program-studi/tambah', [AdminStudyProgramController::class, 'create'])->name('program-studi.create');
+        Route::post('/program-studi', [AdminStudyProgramController::class, 'store'])->name('program-studi.store');
+        Route::get('/program-studi/{study_program}/ubah', [AdminStudyProgramController::class, 'edit'])->name('program-studi.edit');
+        Route::put('/program-studi/{study_program}', [AdminStudyProgramController::class, 'update'])->name('program-studi.update');
+        Route::delete('/program-studi/{study_program}', [AdminStudyProgramController::class, 'destroy'])->name('program-studi.destroy');
+
+        Route::get('/fasilitas', [AdminFacilityController::class, 'index'])->name('fasilitas.index');
+        Route::get('/fasilitas/tambah', [AdminFacilityController::class, 'create'])->name('fasilitas.create');
+        Route::post('/fasilitas', [AdminFacilityController::class, 'store'])->name('fasilitas.store');
+        Route::get('/fasilitas/{facility}/ubah', [AdminFacilityController::class, 'edit'])->name('fasilitas.edit');
+        Route::put('/fasilitas/{facility}', [AdminFacilityController::class, 'update'])->name('fasilitas.update');
+        Route::delete('/fasilitas/{facility}', [AdminFacilityController::class, 'destroy'])->name('fasilitas.destroy');
 
         Route::get('/pengguna', fn () => view('admin.placeholder', [
             'title' => 'Manajemen Pengguna',

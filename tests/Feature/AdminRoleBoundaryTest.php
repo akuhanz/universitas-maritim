@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Facility;
 use App\Models\MaritimeCourse;
 use App\Models\ShipSchedule;
+use App\Models\StudyProgram;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -113,6 +115,8 @@ class AdminRoleBoundaryTest extends TestCase
             ->assertDontSee('Tambah Pelatihan Bahari')
             ->assertDontSee(route('admin.pelatihan-bahari.index'), false)
             ->assertDontSee(route('admin.jadwal-kapal.index'), false)
+            ->assertDontSee(route('admin.program-studi.index'), false)
+            ->assertDontSee(route('admin.fasilitas.index'), false)
             ->assertSee('Aksi Cepat')
             ->assertSee(route('admin.berita.index'), false)
             ->assertSee(route('admin.pengumuman.index'), false);
@@ -122,6 +126,67 @@ class AdminRoleBoundaryTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.jadwal-kapal.index'))->assertOk();
         $this->actingAs($admin)
+            ->get(route('admin.program-studi.index'))->assertOk();
+        $this->actingAs($admin)
+            ->get(route('admin.fasilitas.index'))->assertOk();
+        $this->actingAs($admin)
             ->get(route('admin.users.index'))->assertOk();
+    }
+
+    public function test_editor_ditolak_pada_seluruh_crud_program_studi_dan_fasilitas(): void
+    {
+        $editor = $this->editor();
+        $program = StudyProgram::create([
+            'name' => 'Nautika',
+            'slug' => 'nautika',
+            'degree' => 'D4',
+            'description' => 'Deskripsi.',
+        ]);
+        $facility = Facility::create([
+            'name' => 'Simulator',
+            'slug' => 'simulator',
+            'description' => 'Deskripsi.',
+        ]);
+
+        foreach ([
+            route('admin.program-studi.index'),
+            route('admin.program-studi.create'),
+            route('admin.program-studi.edit', $program),
+            route('admin.fasilitas.index'),
+            route('admin.fasilitas.create'),
+            route('admin.fasilitas.edit', $facility),
+        ] as $url) {
+            $this->actingAs($editor)->get($url)->assertForbidden();
+        }
+
+        $this->actingAs($editor)
+            ->post(route('admin.program-studi.store'), [
+                'name' => 'Dilarang',
+                'degree' => 'D3',
+                'description' => 'Deskripsi.',
+            ])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->put(route('admin.program-studi.update', $program), ['name' => 'Dilarang'])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->delete(route('admin.program-studi.destroy', $program))
+            ->assertForbidden();
+
+        $this->actingAs($editor)
+            ->post(route('admin.fasilitas.store'), [
+                'name' => 'Dilarang',
+                'description' => 'Deskripsi.',
+            ])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->put(route('admin.fasilitas.update', $facility), ['name' => 'Dilarang'])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->delete(route('admin.fasilitas.destroy', $facility))
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('study_programs', 1);
+        $this->assertDatabaseCount('facilities', 1);
     }
 }

@@ -78,6 +78,7 @@
             icon="school"
             tone="primary"
             :footer-text="'Jenjang '.$summary['degrees']"
+            :manage-url="auth()->user()->isAdmin() ? route('admin.program-studi.index') : null"
         />
         <x-admin.count-card
             label="Fasilitas Kampus"
@@ -85,6 +86,7 @@
             icon="apartment"
             tone="secondary"
             footer-text="Simulator, lab dan dermaga"
+            :manage-url="auth()->user()->isAdmin() ? route('admin.fasilitas.index') : null"
         />
     </section>
 
@@ -157,6 +159,8 @@
                         ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari', 'url' => route('admin.pelatihan-bahari.create')],
                         ['icon' => 'table_rows', 'label' => 'Kelola Tabel Pelatihan', 'url' => route('admin.pelatihan-bahari.index')],
                         ['icon' => 'calendar_month', 'label' => 'Cek Jadwal Kapal Latih', 'url' => route('admin.jadwal-kapal.index')],
+                        ['icon' => 'school', 'label' => 'Kelola Program Studi', 'url' => route('admin.program-studi.index')],
+                        ['icon' => 'apartment', 'label' => 'Kelola Fasilitas', 'url' => route('admin.fasilitas.index')],
                     ] as $action)
                         <a
                             href="{{ $action['url'] }}"

@@ -10,7 +10,7 @@
     @if ($facility->image)
         <div class="aspect-video w-full bg-surface-container overflow-hidden">
             <img
-                src="{{ asset($facility->image) }}"
+                src="{{ \App\Support\PortalMedia::url($facility->image) }}"
                 alt="{{ $facility->name }}"
                 class="w-full h-full object-cover"
                 loading="lazy"
