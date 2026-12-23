@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules
+vendor
+design
+docs
+tests
+storage/logs
+storage/framework/views
+public/hot
+.phpunit.result.cache
