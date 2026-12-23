@@ -52,4 +52,26 @@ class BerandaTest extends TestCase
         $response->assertSee('x-data="{ open: false }"', false);
         $response->assertSee('id="mobile-drawer"', false);
     }
+
+    public function test_tamu_melihat_tautan_masuk_ke_login(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('>Masuk</span>', false);
+        $response->assertSee(route('login'), false);
+        $response->assertDontSee(route('admin.dashboard'), false);
+    }
+
+    public function test_pengguna_login_melihat_tautan_dashboard(): void
+    {
+        $editor = User::firstWhere('role', 'editor');
+
+        $response = $this->actingAs($editor)->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('>Dashboard</span>', false);
+        $response->assertSee(route('admin.dashboard'), false);
+        $response->assertDontSee(route('login'), false);
+    }
 }

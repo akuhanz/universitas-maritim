@@ -12,6 +12,7 @@
         ['key' => 'pengumuman', 'label' => 'Pengumuman', 'icon' => 'campaign', 'route' => route('admin.pengumuman.index'), 'adminOnly' => false, 'available' => true],
         ['key' => 'program-studi', 'label' => 'Program Studi', 'icon' => 'school', 'route' => route('admin.program-studi.index'), 'adminOnly' => true, 'available' => true],
         ['key' => 'fasilitas', 'label' => 'Fasilitas', 'icon' => 'apartment', 'route' => route('admin.fasilitas.index'), 'adminOnly' => true, 'available' => true],
+        ['key' => 'pengaturan', 'label' => 'Pengaturan', 'icon' => 'settings', 'route' => route('admin.pengaturan.index'), 'adminOnly' => true, 'available' => true],
         ['key' => 'pengguna', 'label' => 'Manajemen Pengguna', 'icon' => 'manage_accounts', 'route' => route('admin.users.index'), 'adminOnly' => true, 'available' => true],
     ];
 @endphp

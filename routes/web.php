@@ -5,8 +5,10 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
 use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FacilityController;
@@ -87,9 +89,14 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::put('/fasilitas/{facility}', [AdminFacilityController::class, 'update'])->name('fasilitas.update');
         Route::delete('/fasilitas/{facility}', [AdminFacilityController::class, 'destroy'])->name('fasilitas.destroy');
 
-        Route::get('/pengguna', fn () => view('admin.placeholder', [
-            'title' => 'Manajemen Pengguna',
-            'description' => 'Pengelolaan akun administrator dan editor akan tersedia pada tahap CRUD.',
-        ]))->name('users.index');
+        Route::get('/pengaturan', [AdminSettingController::class, 'index'])->name('pengaturan.index');
+        Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('pengaturan.update');
+
+        Route::get('/pengguna', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/pengguna/tambah', [AdminUserController::class, 'create'])->name('users.create');
+        Route::post('/pengguna', [AdminUserController::class, 'store'])->name('users.store');
+        Route::get('/pengguna/{user}/ubah', [AdminUserController::class, 'edit'])->name('users.edit');
+        Route::put('/pengguna/{user}', [AdminUserController::class, 'update'])->name('users.update');
+        Route::delete('/pengguna/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
     });
 });

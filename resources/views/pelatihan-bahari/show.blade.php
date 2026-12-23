@@ -55,6 +55,50 @@
                         </ul>
                     </section>
 
+                    <section id="cara-mendaftar" class="flex flex-col gap-gutter-md scroll-mt-24">
+                        <div class="flex flex-col gap-gutter-xs">
+                            <h2 class="font-headline text-headline-sm text-on-surface">Cara Mendaftar</h2>
+                            <p class="font-body text-body-md text-on-surface-variant">
+                                Pendaftaran peserta dilakukan secara offline melalui dua langkah berikut.
+                            </p>
+                        </div>
+
+                        <ol class="flex flex-col gap-gutter-md">
+                            <li class="flex items-start gap-gutter-md bg-surface border border-outline-variant rounded-md p-gutter-lg">
+                                <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">1</span>
+                                <div class="flex flex-col gap-gutter-xs min-w-0">
+                                    <span class="font-title text-title-md text-on-surface">Datang ke Bagian Pelatihan Kampus</span>
+                                    <p class="font-body text-body-md text-on-surface-variant">
+                                        Serahkan berkas pendaftaran ke Bagian Pelatihan Universitas Maritim Samudra Khatulistiwa pada jam kerja (Senin–Jumat, 08.00–16.00 WIB).
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-gutter-md bg-surface border border-outline-variant rounded-md p-gutter-lg">
+                                <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">2</span>
+                                <div class="flex flex-col gap-gutter-xs min-w-0">
+                                    <span class="font-title text-title-md text-on-surface">Hubungi Email Resmi</span>
+                                    <p class="font-body text-body-md text-on-surface-variant">
+                                        Kirim konfirmasi ketersediaan kursi ke
+                                        <a href="mailto:pendaftaran.diklat@umsk.example" class="font-label text-secondary hover:text-primary underline">pendaftaran.diklat@umsk.example</a>
+                                        (alamat email contoh, tidak dikirimkan ke pihak mana pun).
+                                    </p>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="flex flex-col gap-gutter-md bg-surface border border-outline-variant rounded-md p-gutter-lg">
+                            <h3 class="font-title text-title-md text-on-surface">Daftar Persyaratan</h3>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md">
+                                @foreach ($requirements as $req)
+                                    <li class="flex items-start gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                                        <span class="material-symbols-outlined text-title-md text-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                                        <span>{{ $req }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </section>
+
                     <section class="flex flex-col gap-gutter-md">
                         <div class="flex flex-col gap-gutter-xs">
                             <h2 class="font-headline text-headline-sm text-on-surface">Jadwal Kapal Terkait</h2>

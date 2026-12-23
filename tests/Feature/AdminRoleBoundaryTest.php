@@ -64,7 +64,9 @@ class AdminRoleBoundaryTest extends TestCase
             route('admin.jadwal-kapal.index'),
             route('admin.jadwal-kapal.create'),
             route('admin.jadwal-kapal.edit', $schedule),
+            route('admin.pengaturan.index'),
             route('admin.users.index'),
+            route('admin.users.create'),
         ];
 
         foreach ($adminOnlyGetRoutes as $url) {
@@ -108,6 +110,37 @@ class AdminRoleBoundaryTest extends TestCase
             ->assertForbidden();
 
         $this->actingAs($editor)
+            ->put(route('admin.pengaturan.update'), [
+                'rector_name' => 'Dilarang',
+                'sambutan' => 'Dilarang',
+                'visi' => 'Dilarang',
+                'misi' => 'Dilarang',
+            ])
+            ->assertForbidden();
+
+        $this->actingAs($editor)
+            ->post(route('admin.users.store'), [
+                'name' => 'Dilarang',
+                'email' => 'dilarang@umsk.ac.id',
+                'password' => 'rahasia-dilarang',
+                'password_confirmation' => 'rahasia-dilarang',
+                'role' => User::ROLE_EDITOR,
+            ])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->put(route('admin.users.update', $editor), [
+                'name' => 'Dilarang',
+                'email' => 'dilarang@umsk.ac.id',
+                'role' => User::ROLE_EDITOR,
+                'password' => '',
+                'password_confirmation' => '',
+            ])
+            ->assertForbidden();
+        $this->actingAs($editor)
+            ->delete(route('admin.users.destroy', $editor))
+            ->assertForbidden();
+
+        $this->actingAs($editor)
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertDontSee('akun pengguna')
@@ -117,6 +150,8 @@ class AdminRoleBoundaryTest extends TestCase
             ->assertDontSee(route('admin.jadwal-kapal.index'), false)
             ->assertDontSee(route('admin.program-studi.index'), false)
             ->assertDontSee(route('admin.fasilitas.index'), false)
+            ->assertDontSee(route('admin.pengaturan.index'), false)
+            ->assertDontSee(route('admin.users.index'), false)
             ->assertSee('Aksi Cepat')
             ->assertSee(route('admin.berita.index'), false)
             ->assertSee(route('admin.pengumuman.index'), false);
@@ -131,6 +166,8 @@ class AdminRoleBoundaryTest extends TestCase
             ->get(route('admin.fasilitas.index'))->assertOk();
         $this->actingAs($admin)
             ->get(route('admin.users.index'))->assertOk();
+        $this->actingAs($admin)
+            ->get(route('admin.pengaturan.index'))->assertOk();
     }
 
     public function test_editor_ditolak_pada_seluruh_crud_program_studi_dan_fasilitas(): void

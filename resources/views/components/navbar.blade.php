@@ -12,6 +12,9 @@
         ['key' => 'pelatihan-bahari', 'label' => 'Pelatihan Bahari', 'href' => route('pelatihan-bahari.index')],
         ['key' => 'jadwal-kapal', 'label' => 'Jadwal Kapal', 'href' => route('jadwal-kapal.index')],
     ];
+    $accountLabel = auth()->check() ? 'Dashboard' : 'Masuk';
+    $accountHref = auth()->check() ? route('admin.dashboard') : route('login');
+    $accountIcon = auth()->check() ? 'dashboard' : 'login';
 @endphp
 
 <header
@@ -48,6 +51,14 @@
                 </a>
             @endforeach
         </nav>
+
+        <a
+            href="{{ $accountHref }}"
+            class="hidden lg:inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg shrink-0 hover:bg-primary/90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+        >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ $accountIcon }}</span>
+            <span>{{ $accountLabel }}</span>
+        </a>
 
         <button
             type="button"
@@ -94,6 +105,15 @@
                     </a>
                 </li>
             @endforeach
-        </ul>
-    </nav>
+            </ul>
+
+            <a
+                href="{{ $accountHref }}"
+                @click="open = false"
+                class="mt-gutter-md flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">{{ $accountIcon }}</span>
+                <span>{{ $accountLabel }}</span>
+            </a>
+        </nav>
 </header>

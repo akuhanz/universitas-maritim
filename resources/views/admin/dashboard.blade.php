@@ -163,6 +163,8 @@
                         ['icon' => 'school', 'label' => 'Kelola Program Studi', 'url' => route('admin.program-studi.index')],
                         ['icon' => 'add_circle', 'label' => 'Tambah Fasilitas', 'url' => route('admin.fasilitas.create')],
                         ['icon' => 'apartment', 'label' => 'Kelola Fasilitas', 'url' => route('admin.fasilitas.index')],
+                        ['icon' => 'settings', 'label' => 'Kelola Pengaturan', 'url' => route('admin.pengaturan.index')],
+                        ['icon' => 'manage_accounts', 'label' => 'Kelola Pengguna', 'url' => route('admin.users.index')],
                     ] as $action)
                         <a
                             href="{{ $action['url'] }}"

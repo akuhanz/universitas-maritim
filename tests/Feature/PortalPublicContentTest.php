@@ -130,7 +130,13 @@ class PortalPublicContentTest extends TestCase
         $this->get('/pengumuman/'.$announcement->slug)->assertOk()->assertSee($announcement->title);
         $this->get('/program-studi/'.$program->slug)->assertOk()->assertSee($program->name);
         $this->get('/fasilitas/'.$facility->slug)->assertOk()->assertSee($facility->name);
-        $this->get('/pelatihan-bahari/'.$course->slug)->assertOk()->assertSee($course->title);
+        $this->get('/pelatihan-bahari/'.$course->slug)
+            ->assertOk()
+            ->assertSee($course->title)
+            ->assertSee('Cara Mendaftar')
+            ->assertSee('Bagian Pelatihan')
+            ->assertSee('pendaftaran.diklat@umsk.example')
+            ->assertSee('Daftar Persyaratan');
         $this->get('/jadwal-kapal-latih')->assertOk()->assertSee($schedule->ship_name);
     }
 }

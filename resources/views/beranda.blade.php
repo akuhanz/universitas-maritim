@@ -46,7 +46,7 @@
                     <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
                         @if ($rectorPhoto)
                             <img
-                                src="{{ asset($rectorPhoto) }}"
+                                src="{{ \App\Support\PortalMedia::url($rectorPhoto) }}"
                                 alt="Potret {{ $rectorName }}"
                                 class="w-full aspect-[3/4] object-cover object-top"
                             >
