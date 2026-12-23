@@ -96,12 +96,14 @@ class AdminStudyProgramTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.program-studi.index', ['q' => 'Nautika']))
             ->assertOk()
-            ->assertSee('Menampilkan 1–2 dari 2 program studi');
+            ->assertSee('Menampilkan 1–3 dari 3 program studi')
+            ->assertSee('nautika-2');
 
         $this->actingAs($admin)
             ->get(route('admin.program-studi.index', ['jenjang' => 'D3']))
             ->assertOk()
-            ->assertSee('Manajemen Pelabuhan dan Logistik Maritim');
+            ->assertSee('Menampilkan 1–3 dari 3 program studi')
+            ->assertSee('Teknika Pelayaran Niaga');
     }
 
     public function test_validasi_menolak_input_tidak_sesuai_prd(): void

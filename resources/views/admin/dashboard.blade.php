@@ -159,7 +159,9 @@
                         ['icon' => 'add_circle', 'label' => 'Tambah Pelatihan Bahari', 'url' => route('admin.pelatihan-bahari.create')],
                         ['icon' => 'table_rows', 'label' => 'Kelola Tabel Pelatihan', 'url' => route('admin.pelatihan-bahari.index')],
                         ['icon' => 'calendar_month', 'label' => 'Cek Jadwal Kapal Latih', 'url' => route('admin.jadwal-kapal.index')],
+                        ['icon' => 'add_circle', 'label' => 'Tambah Program Studi', 'url' => route('admin.program-studi.create')],
                         ['icon' => 'school', 'label' => 'Kelola Program Studi', 'url' => route('admin.program-studi.index')],
+                        ['icon' => 'add_circle', 'label' => 'Tambah Fasilitas', 'url' => route('admin.fasilitas.create')],
                         ['icon' => 'apartment', 'label' => 'Kelola Fasilitas', 'url' => route('admin.fasilitas.index')],
                     ] as $action)
                         <a

@@ -130,10 +130,10 @@ class AdminFacilityTest extends TestCase
             ->assertSee('Halaman 1 dari 2');
 
         $this->actingAs($admin)
-            ->get(route('admin.fasilitas.index', ['q' => 'Full Mission']))
+            ->get(route('admin.fasilitas.index', ['q' => 'Bridge']))
             ->assertOk()
             ->assertSee('Menampilkan 1–1 dari 1 fasilitas')
-            ->assertSee('Full Mission Bridge Simulator');
+            ->assertSee('Full-Mission Bridge Simulator 360°');
     }
 
     public function test_validasi_menolak_input_tidak_sesuai_prd(): void
