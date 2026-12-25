@@ -1,6 +1,13 @@
 @php
+    use Illuminate\Support\Carbon;
+
     $isEdit = $schedule !== null;
     $activeStatus = (string) old('status', $schedule?->status ?? 'dijadwalkan');
+    $today = Carbon::now('Asia/Makassar')->toDateString();
+    $savedStart = $schedule?->start_date?->toDateString();
+    $startMin = $isEdit && $savedStart !== null && $savedStart < $today ? $savedStart : $today;
+    $currentStart = (string) old('start_date', $savedStart ?? '');
+    $endDateMin = $currentStart !== '' ? $currentStart : $today;
 @endphp
 
 <x-layouts.admin
@@ -115,10 +122,12 @@
                     id="start_date"
                     name="start_date"
                     type="date"
+                    min="{{ $startMin }}"
                     required
                     value="{{ old('start_date', $schedule?->start_date?->format('Y-m-d') ?? '') }}"
                     class="w-full px-gutter-md py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20"
                 >
+                <p class="font-body text-label-sm text-on-surface-variant">Tanggal mulai tidak boleh sebelum hari ini.</p>
                 @error('start_date')
                     <p class="font-body text-body-md text-error">{{ $message }}</p>
                 @enderror
@@ -130,6 +139,7 @@
                     id="end_date"
                     name="end_date"
                     type="date"
+                    min="{{ $endDateMin }}"
                     required
                     value="{{ old('end_date', $schedule?->end_date?->format('Y-m-d') ?? '') }}"
                     class="w-full px-gutter-md py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md tabular-nums focus:border-secondary focus:ring-2 focus:ring-secondary/20"
@@ -140,6 +150,14 @@
                 @enderror
             </div>
         </div>
+
+        <script>
+            document.getElementById('start_date').addEventListener('change', function () {
+                if (this.value) {
+                    document.getElementById('end_date').min = this.value;
+                }
+            });
+        </script>
 
         <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-end gap-gutter-md">
             <a

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\MaritimeCourse;
 use App\Models\ShipSchedule;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\PortalContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -187,6 +188,102 @@ class AdminShipScheduleTest extends TestCase
             ->post(route('admin.jadwal-kapal.store'), array_merge($this->validData($course), ['end_date' => '2027-04-01']))
             ->assertRedirect(route('admin.jadwal-kapal.index'));
         $this->assertDatabaseCount('ship_schedules', 1);
+    }
+
+    public function test_tambah_start_date_sebelum_hari_ini_ditolak(): void
+    {
+        $admin = $this->admin();
+        $course = $this->course();
+        $today = Carbon::now('Asia/Makassar')->toDateString();
+        $yesterday = Carbon::now('Asia/Makassar')->subDay()->toDateString();
+
+        $this->actingAs($admin)
+            ->post(route('admin.jadwal-kapal.store'), array_merge($this->validData($course), [
+                'start_date' => $yesterday,
+                'end_date' => $yesterday,
+            ]))
+            ->assertSessionHasErrors(['start_date']);
+        $this->assertDatabaseCount('ship_schedules', 0);
+
+        $this->actingAs($admin)
+            ->post(route('admin.jadwal-kapal.store'), array_merge($this->validData($course), [
+                'start_date' => $today,
+                'end_date' => $today,
+            ]))
+            ->assertRedirect(route('admin.jadwal-kapal.index'));
+        $this->assertDatabaseCount('ship_schedules', 1);
+    }
+
+    public function test_ubah_mempertahankan_start_date_lama_tapi_menolak_start_date_lebih_awal(): void
+    {
+        $admin = $this->admin();
+        $course = $this->course();
+        $yesterday = Carbon::now('Asia/Makassar')->subDay()->toDateString();
+
+        $past = $this->createSchedule($course, [
+            'ship_name' => 'KM Latih Masa Lalu',
+            'start_date' => $yesterday,
+            'end_date' => $yesterday,
+        ]);
+
+        $this->actingAs($admin)
+            ->put(route('admin.jadwal-kapal.update', $past), array_merge($this->validData($course), [
+                'ship_name' => 'KM Latih Masa Lalu',
+                'start_date' => $yesterday,
+                'end_date' => $yesterday,
+            ]))
+            ->assertRedirect(route('admin.jadwal-kapal.index'));
+
+        $this->assertDatabaseHas('ship_schedules', [
+            'id' => $past->id,
+            'start_date' => $yesterday,
+        ]);
+
+        $schedule = $this->createSchedule($course, ['ship_name' => 'KM Latih Samudra IV']);
+
+        $this->actingAs($admin)
+            ->put(route('admin.jadwal-kapal.update', $schedule), array_merge($this->validData($course), [
+                'start_date' => $yesterday,
+                'end_date' => $yesterday,
+            ]))
+            ->assertSessionHasErrors(['start_date']);
+
+        $this->assertDatabaseHas('ship_schedules', [
+            'id' => $schedule->id,
+            'start_date' => '2027-04-01',
+        ]);
+    }
+
+    public function test_form_menampilkan_attr_min_tanggal(): void
+    {
+        $admin = $this->admin();
+        $course = $this->course();
+        $today = Carbon::now('Asia/Makassar')->toDateString();
+
+        $this->actingAs($admin)
+            ->get(route('admin.jadwal-kapal.create'))
+            ->assertOk()
+            ->assertSee('min="'.$today.'"', false);
+
+        $schedule = $this->createSchedule($course);
+
+        $this->actingAs($admin)
+            ->get(route('admin.jadwal-kapal.edit', $schedule))
+            ->assertOk()
+            ->assertSee('min="'.$today.'"', false)
+            ->assertSee('min="2027-04-01"', false);
+
+        $yesterday = Carbon::now('Asia/Makassar')->subDay()->toDateString();
+        $past = $this->createSchedule($course, [
+            'ship_name' => 'KM Latih Masa Lalu',
+            'start_date' => $yesterday,
+            'end_date' => $yesterday,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.jadwal-kapal.edit', $past))
+            ->assertOk()
+            ->assertSee('min="'.$yesterday.'"', false);
     }
 
     public function test_validasi_menolak_input_tidak_sesuai_prd(): void
