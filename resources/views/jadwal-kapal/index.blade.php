@@ -68,53 +68,95 @@
                 </p>
             </form>
 
-            <div class="mt-gutter-lg border border-outline-variant rounded-md overflow-hidden bg-surface">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[780px]">
-                        <thead class="bg-primary text-on-primary">
-                            <tr>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Nama Kapal</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Pelatihan</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Pelabuhan</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Tanggal Mulai</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Tanggal Selesai</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Status</th>
+            <div class="mt-gutter-lg flex flex-col gap-gutter-md md:hidden">
+                @forelse ($schedules as $schedule)
+                    <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                        <div class="flex items-start justify-between gap-gutter-sm">
+                            <div class="flex items-center gap-gutter-sm min-w-0">
+                                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">directions_boat</span>
+                                <h2 class="font-title text-title-md text-on-surface break-words">{{ $schedule->ship_name }}</h2>
+                            </div>
+                            <x-status-badge :status="$schedule->status" />
+                        </div>
+
+                        <dl class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+                            <div class="flex flex-col gap-gutter-xs">
+                                <dt class="font-label text-label-sm text-on-surface-variant">Pelatihan</dt>
+                                <dd class="font-body text-body-md text-on-surface break-words">
+                                    <a
+                                        href="{{ route('pelatihan-bahari.show', $schedule->maritimeCourse->slug) }}"
+                                        class="text-primary hover:text-secondary transition-colors duration-state-change"
+                                    >
+                                        {{ $schedule->maritimeCourse->title }}
+                                    </a>
+                                </dd>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <dt class="font-label text-label-sm text-on-surface-variant">Pelabuhan</dt>
+                                <dd class="font-body text-body-md text-on-surface break-words">{{ $schedule->departure_port }}</dd>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <dt class="font-label text-label-sm text-on-surface-variant">Tanggal Mulai</dt>
+                                <dd class="font-body text-body-md text-on-surface tabular-nums">{{ \App\Support\PortalFormat::tanggal($schedule->start_date) }}</dd>
+                            </div>
+                            <div class="flex flex-col gap-gutter-xs">
+                                <dt class="font-label text-label-sm text-on-surface-variant">Tanggal Selesai</dt>
+                                <dd class="font-body text-body-md text-on-surface tabular-nums">{{ \App\Support\PortalFormat::tanggal($schedule->end_date) }}</dd>
+                            </div>
+                        </dl>
+                    </article>
+                @empty
+                    <div class="bg-surface border border-outline-variant rounded-md px-gutter-lg py-gutter-xl text-center font-body text-body-md text-on-surface-variant">
+                        Tidak ada jadwal kapal latih yang sesuai dengan filter yang dipilih.
+                    </div>
+                @endforelse
+            </div>
+
+            <div class="mt-gutter-lg hidden md:block border border-outline-variant rounded-md overflow-hidden bg-surface">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-primary text-on-primary">
+                        <tr>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Nama Kapal</th>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Pelatihan</th>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Pelabuhan</th>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Tanggal Mulai</th>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Tanggal Selesai</th>
+                            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($schedules as $schedule)
+                            <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                                <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">
+                                    <div class="flex items-center gap-gutter-sm">
+                                        <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">directions_boat</span>
+                                        <span>{{ $schedule->ship_name }}</span>
+                                    </div>
+                                </td>
+                                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                                    <a
+                                        href="{{ route('pelatihan-bahari.show', $schedule->maritimeCourse->slug) }}"
+                                        class="hover:text-secondary transition-colors duration-state-change"
+                                    >
+                                        {{ $schedule->maritimeCourse->title }}
+                                    </a>
+                                </td>
+                                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">{{ $schedule->departure_port }}</td>
+                                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->start_date) }}</td>
+                                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->end_date) }}</td>
+                                <td class="px-gutter-lg py-gutter-md">
+                                    <x-status-badge :status="$schedule->status" />
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-outline-variant">
-                            @forelse ($schedules as $schedule)
-                                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
-                                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">
-                                        <div class="flex items-center gap-gutter-sm">
-                                            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">directions_boat</span>
-                                            <span>{{ $schedule->ship_name }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
-                                        <a
-                                            href="{{ route('pelatihan-bahari.show', $schedule->maritimeCourse->slug) }}"
-                                            class="hover:text-secondary transition-colors duration-state-change"
-                                        >
-                                            {{ $schedule->maritimeCourse->title }}
-                                        </a>
-                                    </td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">{{ $schedule->departure_port }}</td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->start_date) }}</td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ \App\Support\PortalFormat::tanggal($schedule->end_date) }}</td>
-                                    <td class="px-gutter-lg py-gutter-md">
-                                        <x-status-badge :status="$schedule->status" />
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="6" class="px-gutter-lg py-gutter-xl text-center font-body text-body-md text-on-surface-variant">
-                                        Tidak ada jadwal kapal latih yang sesuai dengan filter yang dipilih.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="px-gutter-lg py-gutter-xl text-center font-body text-body-md text-on-surface-variant">
+                                    Tidak ada jadwal kapal latih yang sesuai dengan filter yang dipilih.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>

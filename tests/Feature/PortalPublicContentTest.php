@@ -117,6 +117,47 @@ class PortalPublicContentTest extends TestCase
             ->assertSee('Januari 2027');
     }
 
+    public function test_jadwal_kapal_mobile_memakai_kartu_dan_desktop_tetap_tabel(): void
+    {
+        $schedule = ShipSchedule::with('maritimeCourse')->firstOrFail();
+
+        $html = $this->get('/jadwal-kapal-latih')
+            ->assertOk()
+            ->assertSee('name="bulan"', false)
+            ->assertSee('name="status"', false)
+            ->assertDontSee('overflow-x-auto', false)
+            ->assertDontSee('min-w-[780px]', false)
+            ->getContent();
+
+        $mobileStart = strpos($html, '<div class="mt-gutter-lg flex flex-col gap-gutter-md md:hidden">');
+        $desktopStart = strpos($html, '<div class="mt-gutter-lg hidden md:block');
+        $this->assertNotFalse($mobileStart);
+        $this->assertNotFalse($desktopStart);
+        $this->assertGreaterThan($mobileStart, $desktopStart);
+
+        $mobile = substr($html, $mobileStart, $desktopStart - $mobileStart);
+        $desktop = substr($html, $desktopStart);
+
+        $this->assertStringNotContainsString('<table', $mobile);
+        $this->assertStringContainsString('<article', $mobile);
+
+        foreach ([
+            e($schedule->ship_name),
+            e($schedule->maritimeCourse->title),
+            e($schedule->departure_port),
+            'Tanggal Mulai',
+            \App\Support\PortalFormat::tanggal($schedule->start_date),
+            'Tanggal Selesai',
+            \App\Support\PortalFormat::tanggal($schedule->end_date),
+            ShipSchedule::STATUSES[$schedule->status],
+        ] as $needle) {
+            $this->assertStringContainsString($needle, $mobile);
+        }
+
+        $this->assertStringContainsString('<table', $desktop);
+        $this->assertStringContainsString(e($schedule->ship_name), $desktop);
+    }
+
     public function test_halaman_detail_menampilkan_konten_database(): void
     {
         $article = News::firstOrFail();
