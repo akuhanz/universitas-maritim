@@ -86,13 +86,13 @@ Status jadwal: `dijadwalkan`, `berlangsung`, `selesai`, `dibatalkan`.
 
 ## 9. Kriteria selesai
 
-- [ ] Semua fitur publik dan admin di atas berjalan.
-- [ ] Hak akses admin dan editor sesuai tabel.
-- [ ] Modul khusus tampil di halaman publik dan bisa dikelola lewat CRUD.
-- [ ] `php artisan test` lulus.
-- [ ] `php artisan migrate --seed` berhasil di PostgreSQL.
-- [ ] URL Vercel dapat diakses, dan fitur publik serta admin berfungsi.
-- [ ] Bukti (prompt dan tangkapan layar) tersimpan di `docs/`.
+- [x] Semua fitur publik dan admin di atas berjalan.
+- [x] Hak akses admin dan editor sesuai tabel.
+- [x] Modul khusus tampil di halaman publik dan bisa dikelola lewat CRUD.
+- [x] `php artisan test` lulus.
+- [x] `php artisan migrate --seed` berhasil di PostgreSQL.
+- [x] URL Vercel dapat diakses, dan fitur publik serta admin berfungsi.
+- [x] Bukti (prompt dan tangkapan layar) tersimpan di `docs/`.
 
 ## 10. Di luar cakupan
 
